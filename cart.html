@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag | MAYA Beauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="background-color: #fffafb;">
+
+    <header class="main-header">
+        <div class="header-container">
+            <nav class="left-nav"><a href="index.html">← Continue Shopping</a></nav>
+            <div class="logo"><img src="logo.png" alt="MAYA"></div>
+            <div class="right-icons">
+                <div class="cart-wrapper">
+                    <i class="fa-solid fa-bag-shopping icon"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="text-align: center; font-family: 'Playfair Display', serif; margin-bottom: 30px;">Your Shopping Bag</h1>
+
+        <div id="cartItemsList" style="margin-bottom: 40px;"></div>
+
+        <section id="finalOrderSection" class="order-form-container">
+            <h2 style="text-align: center; margin-bottom: 30px; font-family: 'Playfair Display', serif;">Shipping Information</h2>
+            
+            <form id="cartForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="custName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number 1</label>
+                        <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number 2</label>
+                        <input type="tel" id="custPhone2" placeholder="Alternative number">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Address</label>
+                    <textarea id="fullAddress" placeholder="Area, Street, Building, Apartment..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>City / Governorate</label>
+                    <select id="gov" onchange="calculateFinalTotal()" required>
+                        <option value="">Select your city/region</option>
+                        <option value="Suez" data-ship="40">Suez (40 EGP)</option>
+                        <option value="Cairo_Giza" data-ship="100">Cairo & Giza (100 EGP)</option>
+                        <option value="Cairo_Madinaty_Badr" data-ship="105">Cairo (Madinaty / Badr) (105 EGP)</option>
+                        <option value="Alexandria" data-ship="105">Alexandria (105 EGP)</option>
+                        <option value="Beheira_Main" data-ship="100">Beheira (Damanhour / Kafr El Dawar) (100 EGP)</option>
+                        <option value="Beheira_Villages" data-ship="105">Beheira (Villages & Other Centers) (105 EGP)</option>
+                        <option value="Sharkia_Zagazig" data-ship="105">Sharkia (Zagazig & All Centers) (105 EGP)</option>
+                        <option value="Tanta" data-ship="100">Tanta (100 EGP)</option>
+                        <option value="Kafr_El_Sheikh" data-ship="105">Kafr El Sheikh (105 EGP)</option>
+                        <option value="Menofia_Shebin" data-ship="100">Menofia (Shebin El Kom) (100 EGP)</option>
+                        <option value="Menofia_Other" data-ship="105">Menofia (Other Centers) (105 EGP)</option>
+                        <option value="Damietta_Main" data-ship="100">Damietta (New & Old) (100 EGP)</option>
+                        <option value="Damietta_Other" data-ship="105">Damietta (Other Centers) (105 EGP)</option>
+                        <option value="Mahalla_Samannoud" data-ship="105">El Mahalla & Samannoud (105 EGP)</option>
+                        <option value="Banha" data-ship="100">Banha (100 EGP)</option>
+                        <option value="Dakahlia_Mansoura" data-ship="100">Dakahlia (Mansoura) (100 EGP)</option>
+                        <option value="Dakahlia_Other" data-ship="105">Dakahlia (Other Centers) (105 EGP)</option>
+                        <option value="Ismailia_City" data-ship="100">Ismailia (City) (100 EGP)</option>
+                        <option value="Ismailia_Other" data-ship="105">Ismailia (Other Centers) (105 EGP)</option>
+                        <option value="PortSaid_Qantara_Fouad" data-ship="100">Port Said / Qantara / Port Fouad (100 EGP)</option>
+                        <option value="Hurghada_City" data-ship="160">Hurghada (City) (160 EGP)</option>
+                        <option value="RedSea_Other" data-ship="170">Red Sea (Safaga / Quseir / Gouna) (170 EGP)</option>
+                        <option value="Sharm_City" data-ship="160">Sharm El Sheikh (City) (160 EGP)</option>
+                        <option value="Sinai_Other" data-ship="170">South Sinai (Tor / Sidr / Dahab) (170 EGP)</option>
+                        <option value="Matrouh" data-ship="160">Marsa Matrouh (160 EGP)</option>
+                        <option value="Fayoum_City" data-ship="100">Fayoum (City) (100 EGP)</option>
+                        <option value="Fayoum_Other" data-ship="105">Fayoum (Other Centers) (105 EGP)</option>
+                        <option value="BeniSuef_City" data-ship="100">Beni Suef (City) (100 EGP)</option>
+                        <option value="BeniSuef_Other" data-ship="105">Beni Suef (Other Centers) (105 EGP)</option>
+                        <option value="Minya_City" data-ship="100">Minya (City) (100 EGP)</option>
+                        <option value="Minya_Other" data-ship="105">Minya (Other Centers) (105 EGP)</option>
+                        <option value="Asyut_City" data-ship="100">Asyut (City) (100 EGP)</option>
+                        <option value="Asyut_Other" data-ship="105">Asyut (Other Centers) (105 EGP)</option>
+                        <option value="Sohag_City" data-ship="115">Sohag (City) (115 EGP)</option>
+                        <option value="Sohag_Other" data-ship="125">Sohag (Other Centers) (125 EGP)</option>
+                        <option value="Qena" data-ship="125">Qena (125 EGP)</option>
+                        <option value="Luxor" data-ship="155">Luxor (155 EGP)</option>
+                        <option value="Aswan" data-ship="155">Aswan (155 EGP)</option>
+                    </select>
+                </div>
+
+                <div id="cartSummaryBox" class="payment-summary"></div>
+
+                <div class="instapay-card">
+                    <div class="instapay-header">
+                        <i class="fa-solid fa-money-bill-transfer" style="color: #0077b6;"></i>
+                        <span>InstaPay Deposit (العربون)</span>
+                    </div>
+                    <p style="font-size: 11px; color: #666; margin-bottom: 10px;">يرجى تحويل مبلغ العربون الموضح أعلاه لتأكيد الطلب</p>
+                    <div class="number-box">
+                        <span id="instapayNum" style="font-weight: bold; letter-spacing: 1px;">01020127108</span>
+                        <button type="button" class="copy-btn" onclick="copyNumber()">Copy</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" onclick="sendFullOrder(event)">
+                    Send Order via WhatsApp <i class="fa-brands fa-whatsapp" style="margin-left: 5px;"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="cart-logic.js"></script>
+    <script>
+        function copyNumber() {
+            const num = document.getElementById('instapayNum').innerText;
+            navigator.clipboard.writeText(num);
+            alert("Number copied! ✅");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAYA Beauty | Official Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta property="og:title" content="MAYA Beauty | Official Store">
+    <meta property="og:description" content="where your beauty begins">
+    <meta property="og:image" content="logo.png">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <nav class="left-nav">
+                <a href="#productGrid">Shop</a>
+                <a href="#aboutSection">About</a>
+            </nav>
+            <div class="logo"><img src="logo.png" alt="MAYA"></div>
+            <div class="right-icons">
+                <div class="cart-wrapper">
+                    <i class="fa-solid fa-bag-shopping icon"></i> 
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+<section class="hero-banner">
+    <div class="hero-wrapper">
+
+        <div class="hero-content">
+            <h1>Welcome to Maya</h1>
+            <p>where your beauty begins</p>
+        </div>
+        <div class="hero-gradient-glow"></div> </div>
+</section>
+
+
+    <nav class="filter-bar">
+        <div class="filter-wrapper">
+            <button class="filter-btn active" onclick="filterGallery('all', event)">All Products</button>
+            <button class="filter-btn" onclick="filterGallery('lipgloss', event)">Lip Gloss</button>
+            <button class="filter-btn" onclick="filterGallery('tint', event)">Tint</button>
+            <button class="filter-btn" onclick="filterGallery('balm', event)">Lip Balm</button>
+            <button class="filter-btn" onclick="filterGallery('serum', event)">Serum</button>
+            <button class="filter-btn" onclick="filterGallery('ballet', event)">Ballet Set</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="product-grid" id="productGrid"></div>
+
+        <section id="aboutSection" class="about-section">
+            <h2>About MAYA</h2>
+            <p>Welcome to Maya, where your beauty begins. We specialize in high-quality cosmetics designed to enhance your natural glow. Every product is crafted with care to define your unique beauty.</p>
+        </section>
+    </main>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Common Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">How to pay via InstaPay? <span class="plus">+</span></div>
+                <div class="faq-answer">Simply copy the number in the order section on the product page, go to your InstaPay app, transfer the amount, and send us the screenshot on WhatsApp.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Why is a deposit required? <span class="plus">+</span></div>
+                <div class="faq-answer">The deposit confirms your seriousness and helps us prepare your custom shades immediately.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="container">
+            <h2>What Our Queens Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <img src="feedback1.jpg" alt="Feedback" class="feedback-img">
+                </div>
+                <div class="review-card">
+                    <img src="feedback2.jpg" alt="Feedback" class="feedback-img">
+                </div>
+                <div class="review-card">
+                    <img src="feedback3.jpg" alt="Feedback" class="feedback-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/maya.cosmetics_2?igsh=MWJqb3JhaXIzNnIyYQ==" target="_blank">Instagram</a>
+            <a href="https://www.tiktok.com/@maya.cosmetics2?_r=1&_t=ZS-936OEoSfnVA" target="_blank">TikTok</a>
+        </div>
+        <p>&copy; 2026 MAYA Cosmetics. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

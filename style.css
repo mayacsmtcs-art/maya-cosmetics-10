@@ -1,0 +1,511 @@
+/* الأساسيات */
+
+* { margin: 0; padding: 0; box-sizing: border-box; text-decoration: none; outline: none; }
+
+body { font-family: 'Montserrat', sans-serif; background: #fff; color: #1a1a1a; scroll-behavior: smooth; }
+
+
+
+/* الهيدر */
+
+.main-header { padding: 20px 0; border-bottom: 1px solid #eee; position: sticky; top: 0; background: #fff; z-index: 1000; }
+
+.header-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.left-nav a { color: #000; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-right: 20px; font-weight: 500; transition: 0.3s; }
+
+.left-nav a:hover { color: #999; }
+
+.logo img { height: 60px; }
+
+.right-icons .icon { color: #000; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; }
+
+
+
+/* الهيرو - النسخة المطورة بالجريديانت والـ Glow */
+
+/* الهيرو - نسخة الأسود الملكي بالجريديانت والـ Glow */
+
+.hero-banner {
+
+    width: 500px;
+
+    height: 500px;
+
+    margin: 40px auto;
+
+    position: relative;
+
+    background: url('hero.jpg');
+
+    background-size: cover;
+
+    background-position: center 20%;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    /* الـ Glow الأسود حوالين المربع */
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+
+}
+
+
+
+/* طبقة الجريديانت والوهج السفلي - تحت فقط */
+
+.hero-banner::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    /* صغرنا الارتفاع جداً عشان يبقى "دوبك" تحت الكلام */
+
+    height: 25%;
+
+    background: linear-gradient(to top,
+
+                rgba(0, 0, 0, 0.8) 0%,      /* أسود غامق عند الحافة التحتانية */
+
+                rgba(0, 0, 0, 0.4) 40%,     /* بيفتح بسرعة جداً */
+
+                transparent 100%);          /* بيختفي تماماً قبل ما يوصل لنص الصورة */
+
+    z-index: 1;
+
+}
+
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    padding-bottom: 30px; /* قربنا الكلام من الحافة التحتانية عشان يكون جوه منطقة الجريديانت */
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+}
+
+
+
+.hero-content h1 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 35px;
+
+    letter-spacing: 3px;
+
+    color: #fff;
+
+    margin-bottom: 5px;
+
+   
+
+    /* وهج خفيف جداً وناعم */
+
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+
+}
+
+.hero-content p {
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    font-size: 11px;
+
+    color: #fff;
+
+    margin: 0;
+
+    opacity: 0.8;
+
+}
+
+
+
+@media (max-width: 550px) {
+
+    .hero-banner {
+
+        width: 90%;
+
+        height: 350px;
+
+    }
+
+    .hero-content {
+
+        padding-bottom: 25px;
+
+    }
+
+}
+
+
+
+/* شريط الفلترة */
+
+.filter-bar { padding: 20px 0; border-bottom: 1px solid #eee; overflow-x: auto; position: sticky; top: 101px; background: #fff; z-index: 999; }
+
+.filter-wrapper { display: flex; justify-content: center; gap: 20px; padding: 0 20px; }
+
+.filter-btn { background: none; border: none; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #999; cursor: pointer; white-space: nowrap; transition: 0.3s; padding-bottom: 5px; }
+
+.filter-btn.active { color: #000; font-weight: bold; border-bottom: 1px solid #000; }
+
+
+
+/* شبكة المنتجات */
+
+.container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 50px; }
+
+.product-card { border: 1px solid #f9f9f9; padding: 15px; transition: 0.3s; cursor: pointer; text-align: center; }
+
+.product-card:hover { border-color: #ddd; transform: translateY(-5px); }
+
+.image-box img { width: 100%; height: 320px; object-fit: cover; margin-bottom: 10px; }
+
+
+
+/* دوائر الألوان */
+
+.color-swatches-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+.swatch-item { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #eee; cursor: pointer; transition: 0.3s; }
+
+.swatch-item:hover { transform: scale(1.1); }
+
+.swatch-item.active { border-color: #000; box-shadow: 0 0 5px rgba(0,0,0,0.2); }
+
+
+
+textarea { width: 100%; height: 80px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; margin-top: 10px; }
+
+
+
+/* معلومات المنتج */
+
+.product-info h3 { font-size: 13px; margin: 10px 0 5px; letter-spacing: 1px; }
+
+.product-details { font-size: 10px; color: #888; margin-bottom: 8px; text-transform: uppercase; line-height: 1.4; }
+
+.price-tag { font-size: 14px; font-weight: 600; color: #000; }
+
+
+
+/* قسم الطلب */
+
+.order-form-container { margin-top: 60px; padding: 40px; background: #fcfcfc; border-radius: 8px; border: 1px solid #f0f0f0; }
+
+.form-group { margin-bottom: 15px; text-align: left; }
+
+.form-group label { font-size: 12px; font-weight: 500; margin-bottom: 5px; display: block; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; }
+
+.payment-summary { background: #fff; padding: 20px; border: 1px dashed #ccc; margin: 20px 0; line-height: 2; text-align: left; }
+
+
+
+/* كارت إنستا باي */
+
+.instapay-card { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 20px; margin: 25px 0; text-align: left; }
+
+.instapay-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 600; font-size: 13px; }
+
+.number-box { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 15px; border: 1px solid #ddd; border-radius: 5px; }
+
+.copy-btn { background: #000; color: #fff; border: none; padding: 8px 15px; font-size: 11px; cursor: pointer; border-radius: 4px; transition: 0.3s; }
+
+.copy-btn:hover { background: #444; }
+
+
+
+.submit-btn { width: 100%; padding: 18px; background: #000; color: #fff; border: none; cursor: pointer; text-transform: uppercase; font-weight: bold; letter-spacing: 2px; }
+
+
+
+/* سكشن About */
+
+.about-section { padding: 80px 20px; text-align: center; border-top: 1px solid #eee; margin-top: 80px; }
+
+.about-section h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 20px; }
+
+.about-section p { max-width: 600px; margin: 0 auto; color: #666; font-size: 14px; line-height: 1.8; }
+
+
+
+/* الفوتر */
+
+.main-footer { padding: 40px; text-align: center; border-top: 1px solid #eee; margin-top: 50px; }
+
+.social-links a { margin: 0 15px; color: #000; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+
+
+
+/* الكروت والريفيوهات */
+
+.reviews-section { padding: 80px 20px; text-align: center; }
+
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; padding: 20px; justify-items: center; }
+
+.review-card { background: #fff; border-radius: 15px; padding: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 100%; max-width: 280px; transition: 0.3s; }
+
+.feedback-img { width: 100%; height: auto; border-radius: 10px; display: block; object-fit: contain; }
+
+.review-card:hover { transform: scale(1.03); }
+
+
+
+/* أزرار الإضافة للسلة */
+
+.add-to-cart-btn { margin-top: 15px; width: 100%; padding: 10px; background-color: #000 !important; color: #fff !important; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; cursor: pointer; transition: 0.3s; font-weight: 600; border-radius: 5px; border: none; }
+
+.add-to-cart-btn:hover { opacity: 0.8; }
+
+
+
+/* السلة */
+
+.cart-wrapper { position: relative; cursor: pointer; display: flex; align-items: center; padding: 5px; }
+
+.cart-wrapper .icon { font-size: 22px; color: #000; transition: 0.3s; }
+
+.cart-count { position: absolute; top: -5px; right: -8px; background-color: #000; color: #fff; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 500; border: 2px solid #fff; }
+
+
+
+/* FAQ */
+
+.faq-section { padding: 60px 20px; background: #fafafa; }
+
+.faq-item { border-bottom: 1px solid #ddd; padding: 15px 0; cursor: pointer; max-width: 700px; margin: 0 auto; }
+
+.faq-question { display: flex; justify-content: space-between; font-weight: 500; font-size: 14px; transition: 0.3s; }
+
+.faq-item:hover .faq-question { color: #e5989b; }
+
+.faq-answer { display: none; padding-top: 10px; color: #666; font-size: 13px; line-height: 1.6; }
+
+
+
+/* Product Page Layout */
+
+.product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; align-items: start; }
+
+.category-tag { text-transform: uppercase; font-size: 10px; letter-spacing: 2px; color: #e5989b; font-weight: bold; display: block; margin-bottom: 10px; }
+
+
+
+@media (max-width: 768px) {
+
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+
+    .product-layout { grid-template-columns: 1fr; }
+
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+
+}
+
+@media (max-width: 600px) {
+
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+}
+
+/* --- تحسينات صفحة الشنطة والموبايل --- */
+
+
+
+/* تنسيق عناصر الشنطة على الموبايل */
+
+@media (max-width: 600px) {
+
+    .cart-item {
+
+        flex-direction: column; /* ترتيب العناصر تحت بعض */
+
+        align-items: flex-start !important;
+
+        position: relative;
+
+    }
+
+   
+
+    .cart-item img {
+
+        width: 100% !important; /* الصورة تاخد العرض كله */
+
+        height: 200px !important;
+
+        margin-bottom: 15px;
+
+    }
+
+
+
+    .cart-item div {
+
+        margin-left: 0 !important;
+
+        width: 100%;
+
+    }
+
+
+
+    .cart-item button[onclick*="removeItem"] {
+
+        position: absolute;
+
+        top: 10px;
+
+        right: 10px;
+
+        background: rgba(255,255,255,0.8) !important;
+
+        padding: 5px;
+
+        border-radius: 50%;
+
+    }
+
+
+
+    /* ضبط الحقول في الموبايل */
+
+    .form-row {
+
+        grid-template-columns: 1fr; /* الاسم والرقم تحت بعض */
+
+        gap: 10px;
+
+    }
+
+
+
+    .order-form-container {
+
+        padding: 20px; /* تقليل المسافات الجانبية */
+
+        margin-top: 30px;
+
+    }
+
+
+
+    .header-container {
+
+        padding: 0 15px;
+
+    }
+
+
+
+    .logo img {
+
+        height: 45px; /* تصغير اللوجو شوية في الموبايل */
+
+    }
+
+
+
+    .left-nav a {
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+
+    }
+
+}
+
+
+
+/* تحسين شكل الهيدر والعداد */
+
+.cart-wrapper:hover .icon {
+
+    color: #e5989b;
+
+}
+
+
+
+/* تأثيرات عامة للزراير */
+
+.submit-btn:active, .add-to-cart-btn:active {
+
+    transform: scale(0.98);
+
+}
+
+
+
+/* تنسيق الدروب داون (المحافظات) */
+
+select#gov {
+
+    cursor: pointer;
+
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+
+    background-repeat: no-repeat;
+
+    background-position: right 10px center;
+
+    background-size: 15px;
+
+    appearance: none; /* إخفاء السهم القديم */
+
+}
+
+
+
+/* أنيميشن بسيط لظهور المنتجات */
+
+#cartItemsList .cart-item {
+
+    animation: slideIn 0.3s ease-out forwards;
+
+}
+
+
+
+@keyframes slideIn {
+
+    from { opacity: 0; transform: translateY(10px); }
+
+    to { opacity: 1; transform: translateY(0); }
+
+}

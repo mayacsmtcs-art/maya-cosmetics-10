@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | MAYA Beauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <nav class="left-nav"><a href="index.html">← Back to Shop</a></nav>
+            <div class="logo"><img src="logo.png" alt="MAYA"></div>
+            <div class="right-icons">
+                <a href="cart.html" class="cart-wrapper" style="text-decoration: none;">
+                    <i class="fa-solid fa-bag-shopping icon"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-layout">
+            <div class="product-images">
+                <img src="" id="mainImg" alt="Product Image" style="width:100%; border-radius:15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div id="thumbGallery" style="display: flex; gap: 10px; margin-top: 15px; overflow-x: auto;"></div>
+            </div>
+
+            <div class="product-selection">
+                <span class="category-tag">MAYA Special Collection</span>
+                <h1 id="prodName">Loading...</h1>
+                <p class="price"><span id="prodPrice">0</span> EGP</p>
+                
+                <p class="description" id="prodDesc">
+                    Carefully formulated to give you the perfect glow and care you deserve.
+                </p>
+
+                <div id="optionsArea"></div>
+
+                <button class="submit-btn" style="margin-top: 30px;" onclick="addToBag()">
+                    Add to Bag <i class="fa-solid fa-plus" style="margin-left: 10px;"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="dynamic-product.js"></script>
+    <script>
+        // كود بسيط لتحديث العداد فوراً في صفحة المنتج
+        function updateCount() {
+            const cart = JSON.parse(localStorage.getItem('mayaCart')) || [];
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').innerText = total;
+        }
+        updateCount();
+    </script>
+</body>
+</html>
